@@ -1,0 +1,24 @@
+{
+  "emails": 28999,
+  "train": 23199,
+  "test": 5800,
+  "settings": {
+    "nb__alpha": 0.01,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ]
+  },
+  "cross_validation_f1": 0.9867,
+  "test_scores": {
+    "accuracy": 0.9862,
+    "precision": 0.9926,
+    "recall": 0.9796,
+    "f1": 0.9861,
+    "normal_kept": 2888,
+    "normal_flagged": 21,
+    "spam_missed": 59,
+    "spam_caught": 2832
+  },
+  "baseline_accuracy": 0.5016
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spam Mail Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Spam Mail Classifier</h1>
+  <p>Paste an email. The result updates as you type.</p>
+  <label for="message">Email text</label>
+  <textarea id="message" rows="11" maxlength="{{ max_chars }}" autofocus></textarea>
+  <div class="examples">
+    <button type="button" data-text="Congratulations! You have won a $5,000 cash prize. Click http://claim-now.example to claim your free reward today. Limited offer, act now!">Try a spam example</button>
+    <button type="button" data-text="Hi team, please find attached the agenda for Monday's project meeting. Let me know if you would like to add anything before we send it to the client. Thanks, Priya">Try a normal example</button>
+  </div>
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="label"></h2>
+    <p id="chance"></p>
+    <p id="reasons"></p>
+  </section>
+  <footer>Tested on {{ '{:,}'.format(metrics.test) }} emails the model had not seen:
+    {{ '%.1f' % (metrics.test_scores.precision * 100) }}% precision,
+    {{ '%.1f' % (metrics.test_scores.recall * 100) }}% recall.</footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
